@@ -3,6 +3,9 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../app/theme/sheet_tokens.dart';
+import '../../../../core/env/env.dart';
+import '../../../directions/presentation/offline_map_providers.dart'
+    show siteRootFromApiBase;
 import '../../../../l10n/app_localizations.dart';
 import 'sheet_base_map.dart' show offlineMapAttribution;
 
@@ -21,7 +24,23 @@ enum MapBaseLayer { street, satellite }
 /// does not imply offline satellite tiles are cached anywhere.
 const satelliteTileUrlTemplate =
     'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
-const streetTileUrlTemplate = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+
+/// The street map through the E-LIKAS server's tile proxy, like the web
+/// (`/tiles/{z}/{x}/{y}.png`, backend TileProxyController): it caches
+/// OpenStreetMap tiles and keeps to the OSM tile policy. Never
+/// tile.openstreetmap.org directly: OSM blocked this system's direct
+/// tile use once. The compiled API host (production unless built with
+/// --dart-define=API_BASE_URL): a debug build pointed at a local backend
+/// at run time still draws production's cached tiles.
+String get streetTileUrlTemplate =>
+    '${siteRootFromApiBase(Env.compiledDefaultApiBaseUrl)}tiles/{z}/{x}/{y}.png';
+
+/// The proxy serves zoom 8 to 18 only; closer than 18 the zoom-18 tiles
+/// are drawn larger.
+const streetTileMaxNativeZoom = 18;
+
+/// The Android application id, sent as the tile User-Agent.
+const appPackageName = 'com.example.elikas_mobile';
 
 /// The `TileLayer` for [baseLayer] — same URL templates/user agent
 /// every base map on this map uses, so there's exactly one place that
@@ -32,7 +51,10 @@ TileLayer mapBaseTileLayer(MapBaseLayer baseLayer) {
       MapBaseLayer.street => streetTileUrlTemplate,
       MapBaseLayer.satellite => satelliteTileUrlTemplate,
     },
-    userAgentPackageName: 'com.cswdo.elikas_mobile',
+    userAgentPackageName: appPackageName,
+    maxNativeZoom: baseLayer == MapBaseLayer.street
+        ? streetTileMaxNativeZoom
+        : 19,
     // The street map is printed onto the sheet like the web's: the
     // tiles desaturated and warmed towards map paper. Satellite imagery
     // stays true to life.
