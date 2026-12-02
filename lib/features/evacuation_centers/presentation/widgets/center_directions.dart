@@ -1,23 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../../core/utils/map_launcher.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/evacuation_center.dart';
 
-/// Get Directions for one center, in Google Maps; a short message when
-/// no app or browser could open it.
+/// Get Directions for one center: the walking route inside the app
+/// (`DirectionsPage`), worked out on the phone from the road network and
+/// working with no internet once that is saved. Nothing is handed to
+/// Google Maps any more.
 Future<void> openCenterDirections(
   BuildContext context,
   EvacuationCenter center,
-) async {
-  final opened = await openDirections(
-    latitude: center.latitude,
-    longitude: center.longitude,
-    placeQuery: centerPlaceQuery(center.name, center.barangay),
-  );
-  if (!opened && context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context).unableToOpenMaps)),
-    );
-  }
-}
+) => context.push('/centers/${center.id}/directions');

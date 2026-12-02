@@ -235,8 +235,8 @@ class _CenterDetailsBody extends StatelessWidget {
         const SizedBox(height: 12),
         Row(
           children: [
-            // Always offered: with no location, Google Maps searches
-            // the center's name and barangay instead.
+            // Always offered: the in-app directions screen says why
+            // there is no route when the center has no map location.
             Expanded(
               child: FilledButton.icon(
                 onPressed: () => _handleGetDirections(context, center),

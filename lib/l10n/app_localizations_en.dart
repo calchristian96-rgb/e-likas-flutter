@@ -5085,4 +5085,94 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sentAgeSetByBirthdate => 'Set by the birthdate on file';
+
+  @override
+  String get directionsTitle => 'Walking directions';
+
+  @override
+  String directionsWalkTime(int minutes) {
+    return 'about $minutes min walk';
+  }
+
+  @override
+  String directionsToRoad(int metres) {
+    return 'About $metres m to the road from where you start.';
+  }
+
+  @override
+  String directionsFromRoad(int metres) {
+    return 'About $metres m from the road to the center.';
+  }
+
+  @override
+  String directionsAlong(String roads) {
+    return 'Along $roads';
+  }
+
+  @override
+  String get directionsFromGps =>
+      'From where you are now (your phone\'s location).';
+
+  @override
+  String directionsFromBarangay(String barangay) {
+    return 'From the middle of $barangay. Turn on location for a route from where you are.';
+  }
+
+  @override
+  String get directionsOsmNote =>
+      'Route from OpenStreetMap; follow the officials\' instructions.';
+
+  @override
+  String get directionsWrongPin =>
+      'This center\'s map location looks wrong; ask the barangay.';
+
+  @override
+  String get directionsNoLocation =>
+      'This center has no map location yet, so there is no route. Ask the barangay where it is.';
+
+  @override
+  String get directionsNoRoadData =>
+      'The road map is not on this phone yet. Connect to the internet once to download it; after that, directions work offline.';
+
+  @override
+  String directionsStartFar(String km) {
+    return 'You are about $km km from Ligao\'s roads, so no walking route is shown.';
+  }
+
+  @override
+  String get directionsNoStart =>
+      'Turn on location to see the walking route from where you are.';
+
+  @override
+  String get directionsNoConnection => 'No mapped road joins these two places.';
+
+  @override
+  String walkDistanceSummary(String distance, int minutes) {
+    return '$distance walk · $minutes min';
+  }
+
+  @override
+  String mayonAlertLevel(int level) {
+    return 'Mayon Alert Level $level';
+  }
+
+  @override
+  String get offlineMapTitle => 'Offline map and directions';
+
+  @override
+  String offlineMapBasemapReady(String version) {
+    return 'Map of Ligao saved (version $version)';
+  }
+
+  @override
+  String offlineMapRoadsReady(String km) {
+    return 'Roads for walking directions: $km km';
+  }
+
+  @override
+  String get offlineMapNotYet =>
+      'Not on this phone yet. It downloads by itself when you are online.';
+
+  @override
+  String get offlineMapUpdate => 'Check for map updates';
 }

@@ -15,6 +15,7 @@ import '../../../evacuation_centers/domain/entities/evacuation_center.dart';
 import '../../../evacuation_centers/presentation/providers/evacuation_centers_provider.dart';
 import '../../../evacuation_centers/presentation/widgets/center_status_display.dart';
 import '../../../evacuation_centers/presentation/widgets/center_directions.dart';
+import '../../../directions/presentation/walk_text.dart';
 import 'section_header.dart';
 
 /// Home dashboard preview of the single nearest evacuation center.
@@ -186,7 +187,7 @@ class _NearestResult extends ConsumerWidget {
 }
 
 /// The nearest open center: its status, how full it is, how far, and
-/// Directions straight to Google Maps (Part 3.2).
+/// walking directions inside the app.
 class _CenterTile extends StatelessWidget {
   const _CenterTile({required this.center});
 
@@ -196,7 +197,7 @@ class _CenterTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
-    final distance = center.distanceMeters;
+    final distance = centerDistanceText(context, center);
     final occupancy = center.currentOccupancy;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -214,7 +215,7 @@ class _CenterTile extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       [
-                        if (distance != null) formatDistance(context, distance),
+                        ?distance,
                         if (occupancy != null)
                           centerCapacityFigure(l10n, center, resident: true),
                       ].join(' · '),

@@ -4,6 +4,8 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../directions/presentation/offline_map_providers.dart';
+
 /// One barangay outline from the static PSA-NAMRIA boundaries file
 /// (bundled; the backend serves the same file at
 /// `/data/ligao-barangay-boundaries.geojson`). Matched to a status by
@@ -59,9 +61,20 @@ List<BarangayOutline> parseBarangayOutlines(String geojson) {
   return outlines;
 }
 
+/// The copy downloaded from the backend when there is one (kept up to
+/// date by the offline map sync), else the one bundled with the app.
 final barangayOutlinesProvider = FutureProvider<List<BarangayOutline>>((
   ref,
 ) async {
+  try {
+    final downloaded = await ref.read(offlineMapStoreProvider).readOutlines();
+    if (downloaded != null) {
+      final outlines = parseBarangayOutlines(downloaded);
+      if (outlines.isNotEmpty) return outlines;
+    }
+  } catch (_) {
+    // The bundled copy below.
+  }
   final raw = await rootBundle.loadString(barangayOutlinesAsset);
   return parseBarangayOutlines(raw);
 });

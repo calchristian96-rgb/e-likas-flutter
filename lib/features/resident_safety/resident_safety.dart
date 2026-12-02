@@ -18,8 +18,12 @@ import '../evacuation_centers/presentation/providers/evacuation_centers_provider
 import '../evacuation_centers/presentation/widgets/capacity_text.dart';
 import '../evacuation_centers/presentation/widgets/center_directions.dart';
 import '../evacuation_centers/presentation/widgets/center_status_display.dart';
+import '../directions/domain/road_network.dart';
+import '../directions/domain/walking_rank.dart';
+import '../directions/presentation/offline_map_providers.dart';
+import '../directions/presentation/walk_text.dart';
 import '../home/presentation/widgets/nearest_center_preview.dart'
-    show NearestCenterPreview, formatDistance;
+    show NearestCenterPreview;
 import '../../app/theme/app_theme.dart';
 
 /// Mayon's summit and its danger zones (apps-api-2026-11-22.md section 1,
@@ -77,7 +81,7 @@ bool isSafeCenter(EvacuationCenter c, {required bool volcanic}) {
   return !Mayon.centerInside(c, volcanic: volcanic);
 }
 
-/// The three nearest safe centers from [position], nearest first, from
+/// The three nearest safe centers from [position], nearest on foot first, from
 /// the full list (saved for offline), so filtering never leaves fewer
 /// than three when more exist.
 final safeNearestCentersProvider = FutureProvider.autoDispose
@@ -96,7 +100,17 @@ final safeNearestCentersProvider = FutureProvider.autoDispose
               ),
             ),
       ]..sort((a, b) => a.distanceMeters!.compareTo(b.distanceMeters!));
-      return ranked.take(3).toList();
+      // By the walk along the roads when the road network is on the
+      // phone (the straight-line nearest can be across a river).
+      RoadNetwork? network;
+      try {
+        network = await ref.watch(roadNetworkProvider.future);
+      } catch (_) {}
+      return rankByWalking(
+        ranked,
+        network: network,
+        from: position,
+      ).take(3).toList();
     });
 
 /// The large banner when the resident's barangay is under a Preemptive
@@ -247,7 +261,7 @@ class SafeCentersCard extends ConsumerWidget {
                             ),
                             subtitle: Text(
                               [
-                                formatDistance(context, c.distanceMeters!),
+                                ?centerDistanceText(context, c),
                                 localizedCenterStatus(context, c.status),
                                 centerCapacityFigure(
                                   l10n,

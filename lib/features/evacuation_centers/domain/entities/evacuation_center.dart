@@ -19,6 +19,7 @@ class EvacuationCenter {
     this.occupancyPercent,
     required this.status,
     this.distanceMeters,
+    this.walkingMeters,
     this.photoUrl,
     this.createdBy,
     this.campManagerName,
@@ -103,6 +104,12 @@ class EvacuationCenter {
   /// repository implementation's offline fallback path.
   final double? distanceMeters;
 
+  /// The walk there along the roads (to the road, along it, to the
+  /// center), from the road network on the phone; null when it is not
+  /// known (no network yet, or a wrong map location). Nearest centers
+  /// are ordered by this when it is known.
+  final double? walkingMeters;
+
   /// Real on the current backend (`elikas-backend-main (4)`), sourced
   /// from `EvacuationCenter::getPhotoUrlAttribute()` (`photo_path` on
   /// the `public` disk, resolved to a full URL). Returned by the
@@ -170,7 +177,14 @@ class EvacuationCenter {
     return remaining < 0 ? 0 : remaining;
   }
 
-  EvacuationCenter copyWithDistance(double meters) {
+  EvacuationCenter copyWithDistance(double meters) =>
+      _copy(distanceMeters: meters, walkingMeters: walkingMeters);
+
+  /// The same center with its walking distance (null clears it).
+  EvacuationCenter copyWithWalking(double? meters) =>
+      _copy(distanceMeters: distanceMeters, walkingMeters: meters);
+
+  EvacuationCenter _copy({double? distanceMeters, double? walkingMeters}) {
     return EvacuationCenter(
       id: id,
       name: name,
@@ -185,7 +199,8 @@ class EvacuationCenter {
       currentOccupancy: currentOccupancy,
       occupancyPercent: occupancyPercent,
       status: status,
-      distanceMeters: meters,
+      distanceMeters: distanceMeters,
+      walkingMeters: walkingMeters,
       photoUrl: photoUrl,
       createdBy: createdBy,
       campManagerName: campManagerName,

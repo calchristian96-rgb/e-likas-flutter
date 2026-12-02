@@ -5108,4 +5108,95 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get sentAgeSetByBirthdate =>
       'Itinakda ng petsa ng kapanganakan na nasa record';
+
+  @override
+  String get directionsTitle => 'Direksyon sa paglakad';
+
+  @override
+  String directionsWalkTime(int minutes) {
+    return 'mga $minutes minutong lakad';
+  }
+
+  @override
+  String directionsToRoad(int metres) {
+    return 'Mga $metres m papunta sa kalsada mula sa pinanggalingan mo.';
+  }
+
+  @override
+  String directionsFromRoad(int metres) {
+    return 'Mga $metres m mula sa kalsada papunta sa center.';
+  }
+
+  @override
+  String directionsAlong(String roads) {
+    return 'Dadaan sa $roads';
+  }
+
+  @override
+  String get directionsFromGps =>
+      'Mula sa kinaroroonan mo ngayon (lokasyon ng phone mo).';
+
+  @override
+  String directionsFromBarangay(String barangay) {
+    return 'Mula sa gitna ng $barangay. I-on ang location para sa ruta mula sa kinaroroonan mo.';
+  }
+
+  @override
+  String get directionsOsmNote =>
+      'Ruta mula sa OpenStreetMap; sundin ang utos ng mga opisyal.';
+
+  @override
+  String get directionsWrongPin =>
+      'Mukhang mali ang lokasyon ng center na ito sa mapa; magtanong sa barangay.';
+
+  @override
+  String get directionsNoLocation =>
+      'Wala pang lokasyon sa mapa ang center na ito kaya walang ruta. Magtanong sa barangay kung nasaan ito.';
+
+  @override
+  String get directionsNoRoadData =>
+      'Wala pa sa phone na ito ang mapa ng mga kalsada. Kumonekta sa internet kahit isang beses para ma-download; pagkatapos, gagana ang direksyon kahit offline.';
+
+  @override
+  String directionsStartFar(String km) {
+    return 'Mga $km km ang layo mo sa mga kalsada ng Ligao kaya walang ipinapakitang ruta.';
+  }
+
+  @override
+  String get directionsNoStart =>
+      'I-on ang location para makita ang ruta mula sa kinaroroonan mo.';
+
+  @override
+  String get directionsNoConnection =>
+      'Walang kalsada sa mapa na nagdudugtong sa dalawang lugar na ito.';
+
+  @override
+  String walkDistanceSummary(String distance, int minutes) {
+    return '$distance lakad · $minutes min';
+  }
+
+  @override
+  String mayonAlertLevel(int level) {
+    return 'Mayon Alert Level $level';
+  }
+
+  @override
+  String get offlineMapTitle => 'Offline na mapa at direksyon';
+
+  @override
+  String offlineMapBasemapReady(String version) {
+    return 'Naka-save ang mapa ng Ligao (bersyon $version)';
+  }
+
+  @override
+  String offlineMapRoadsReady(String km) {
+    return 'Mga kalsada para sa direksyon: $km km';
+  }
+
+  @override
+  String get offlineMapNotYet =>
+      'Wala pa sa phone na ito. Kusa itong mada-download kapag online ka.';
+
+  @override
+  String get offlineMapUpdate => 'Tingnan kung may bagong mapa';
 }

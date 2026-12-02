@@ -9,6 +9,8 @@ import '../../../../core/utils/byte_size_formatter.dart';
 import '../../../../core/widgets/error_state.dart';
 import '../../../../core/widgets/last_updated_label.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../directions/presentation/offline_map_providers.dart';
+import '../../../directions/presentation/offline_map_section.dart';
 import '../../../home/presentation/providers/home_provider.dart';
 import '../providers/offline_data_provider.dart';
 
@@ -27,6 +29,8 @@ class _OfflineDataManagementPageState
 
   Future<void> _handleUpdateAll() async {
     setState(() => _isSyncing = true);
+    // The offline map checks on its own; never waited for here.
+    ref.read(offlineMapSyncProvider.notifier).syncIfOnline();
     final ok = await ref.read(offlineDataOverviewProvider.notifier).syncAll();
     if (!mounted) return;
     setState(() => _isSyncing = false);
@@ -231,6 +235,9 @@ class _OfflineDataManagementPageState
                 onTap: () => context.go('/map'),
               ),
               const SizedBox(height: 24),
+              // The map of Ligao and the roads for walking directions.
+              const OfflineMapSection(),
+              const SizedBox(height: 16),
               SizedBox(
                 width: double.infinity,
                 child: FilledButton.icon(

@@ -6,6 +6,7 @@ import 'package:latlong2/latlong.dart';
 import '../../../../core/constants/ligao_city_location.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../map/presentation/widgets/map_base_layer.dart';
+import '../../../map/presentation/widgets/sheet_base_map.dart';
 
 /// Pick a center's location on the map: drag the map under the pin, then
 /// "Use this point". Returns the point, or null when left without one.
@@ -70,7 +71,7 @@ class _CenterMapPickerPageState extends State<CenterMapPickerPage> {
               },
             ),
             children: [
-              mapBaseTileLayer(_base),
+              SheetBaseMap(baseLayer: _base),
               MapAttribution(baseLayer: _base),
             ],
           ),

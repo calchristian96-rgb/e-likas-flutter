@@ -4,7 +4,7 @@ import 'package:elikas_mobile/l10n/app_localizations.dart';
 
 import '../../features/evacuation_centers/domain/entities/evacuation_center.dart';
 import '../../features/evacuation_centers/presentation/widgets/center_status_display.dart';
-import '../utils/distance_formatter.dart';
+import '../../features/directions/presentation/walk_text.dart';
 import 'map_sheet.dart';
 
 /// A compact single-line-per-field row for a center in a list of
@@ -23,7 +23,7 @@ class CenterSummaryRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final distance = center.distanceMeters;
+    final distance = centerDistanceText(context, center);
 
     return InkWell(
       onTap: onTap,
@@ -50,7 +50,7 @@ class CenterSummaryRow extends StatelessWidget {
                     children: [
                       if (distance != null)
                         Text(
-                          formatDistanceAway(distance),
+                          distance,
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant,
                           ),

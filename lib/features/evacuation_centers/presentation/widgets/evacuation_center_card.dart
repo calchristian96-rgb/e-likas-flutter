@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'center_directions.dart';
 
-import '../../../../core/utils/distance_formatter.dart';
+import '../../../directions/presentation/walk_text.dart';
 import '../../../../core/widgets/accent_card.dart';
 import '../../../../core/widgets/occupancy_progress.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -19,7 +19,7 @@ class EvacuationCenterCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
-    final distance = center.distanceMeters;
+    final distance = centerDistanceText(context, center);
     final accentColor = centerStatusColor(context, center);
 
     return AccentCard(
@@ -78,15 +78,12 @@ class EvacuationCenterCard extends StatelessWidget {
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
                   const SizedBox(width: 4),
-                  Text(
-                    formatDistanceAway(distance),
-                    style: theme.textTheme.bodySmall,
-                  ),
+                  Text(distance, style: theme.textTheme.bodySmall),
                 ],
               ),
             ],
-            // Always offered: with no location, Google Maps searches the
-            // center's name and barangay instead.
+            // Always offered: the directions screen says why there is no
+            // route when the center has no (or a wrong) map location.
             const SizedBox(height: 4),
             Align(
               alignment: Alignment.centerRight,

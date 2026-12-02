@@ -5030,4 +5030,95 @@ class AppLocalizationsBcl extends AppLocalizations {
   @override
   String get sentAgeSetByBirthdate =>
       'Itinao kan petsa nin pagkamundag na yaon sa rekord';
+
+  @override
+  String get directionsTitle => 'Direksyon sa paglakaw';
+
+  @override
+  String directionsWalkTime(int minutes) {
+    return 'mga $minutes minutong lakaw';
+  }
+
+  @override
+  String directionsToRoad(int metres) {
+    return 'Mga $metres m pasiring sa dalan hali sa pinagpoonan mo.';
+  }
+
+  @override
+  String directionsFromRoad(int metres) {
+    return 'Mga $metres m hali sa dalan pasiring sa center.';
+  }
+
+  @override
+  String directionsAlong(String roads) {
+    return 'Maagi sa $roads';
+  }
+
+  @override
+  String get directionsFromGps =>
+      'Hali sa kinamumugtakan mo ngonyan (lokasyon kan phone mo).';
+
+  @override
+  String directionsFromBarangay(String barangay) {
+    return 'Hali sa tahaw kan $barangay. I-on an location para sa ruta hali sa kinamumugtakan mo.';
+  }
+
+  @override
+  String get directionsOsmNote =>
+      'Ruta hali sa OpenStreetMap; sunodon an pagboot kan mga opisyal.';
+
+  @override
+  String get directionsWrongPin =>
+      'Garo sala an lokasyon kan center na ini sa mapa; maghapot sa barangay.';
+
+  @override
+  String get directionsNoLocation =>
+      'Mayo pang lokasyon sa mapa an center na ini kaya mayong ruta. Maghapot sa barangay kun saen ini.';
+
+  @override
+  String get directionsNoRoadData =>
+      'Mayo pa sa phone na ini an mapa kan mga dalan. Magkonekta sa internet maski sarong beses tanganing ma-download; pagkatapos, magana an direksyon maski offline.';
+
+  @override
+  String directionsStartFar(String km) {
+    return 'Mga $km km an rayo mo sa mga dalan kan Ligao kaya mayong ruta na pinapahiling.';
+  }
+
+  @override
+  String get directionsNoStart =>
+      'I-on an location tanganing mahiling an ruta hali sa kinamumugtakan mo.';
+
+  @override
+  String get directionsNoConnection =>
+      'Mayong dalan sa mapa na nagdudugtong sa duwang lugar na ini.';
+
+  @override
+  String walkDistanceSummary(String distance, int minutes) {
+    return '$distance lakaw · $minutes min';
+  }
+
+  @override
+  String mayonAlertLevel(int level) {
+    return 'Mayon Alert Level $level';
+  }
+
+  @override
+  String get offlineMapTitle => 'Offline na mapa asin direksyon';
+
+  @override
+  String offlineMapBasemapReady(String version) {
+    return 'Naka-save an mapa kan Ligao (bersyon $version)';
+  }
+
+  @override
+  String offlineMapRoadsReady(String km) {
+    return 'Mga dalan para sa direksyon: $km km';
+  }
+
+  @override
+  String get offlineMapNotYet =>
+      'Mayo pa sa phone na ini. Kusang mada-download kun online ka.';
+
+  @override
+  String get offlineMapUpdate => 'Hilingon kun igwang bagong mapa';
 }

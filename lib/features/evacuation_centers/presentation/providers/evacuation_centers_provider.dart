@@ -1,3 +1,4 @@
+import 'package:latlong2/latlong.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/connectivity/connectivity_service.dart';
@@ -14,6 +15,10 @@ import '../../domain/entities/evacuation_center.dart';
 import '../../domain/entities/evacuation_centers_snapshot.dart';
 import '../../domain/repositories/evacuation_centers_repository.dart';
 import '../../domain/usecases/get_all_evacuation_centers.dart';
+
+import '../../../directions/domain/road_network.dart';
+import '../../../directions/domain/walking_rank.dart';
+import '../../../directions/presentation/offline_map_providers.dart';
 
 part 'evacuation_centers_provider.g.dart';
 
@@ -90,7 +95,30 @@ Future<List<EvacuationCenter>> nearestEvacuationCenters(
   double longitude,
 ) async {
   final centers = await ref.watch(allEvacuationCentersProvider.future);
-  return rankNearestCenters(centers, latitude: latitude, longitude: longitude);
+  // Every open, not-full center by straight line first, then ordered by
+  // the walk along the roads when the road network is on the phone.
+  final open = rankNearestCenters(
+    centers,
+    latitude: latitude,
+    longitude: longitude,
+    limit: centers.length,
+  );
+  final network = await _roadNetworkOrNull(ref);
+  return rankByWalking(
+    open,
+    network: network,
+    from: LatLng(latitude, longitude),
+  ).take(10).toList();
+}
+
+/// The road network on the phone, or null (none yet, or unreadable):
+/// ranking then stays by straight line.
+Future<RoadNetwork?> _roadNetworkOrNull(Ref ref) async {
+  try {
+    return await ref.watch(roadNetworkProvider.future);
+  } catch (_) {
+    return null;
+  }
 }
 
 /// A single center's facilities checklist for the details page's

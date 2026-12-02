@@ -7910,6 +7910,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set by the birthdate on file'**
   String get sentAgeSetByBirthdate;
+
+  /// No description provided for @directionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Walking directions'**
+  String get directionsTitle;
+
+  /// No description provided for @directionsWalkTime.
+  ///
+  /// In en, this message translates to:
+  /// **'about {minutes} min walk'**
+  String directionsWalkTime(int minutes);
+
+  /// No description provided for @directionsToRoad.
+  ///
+  /// In en, this message translates to:
+  /// **'About {metres} m to the road from where you start.'**
+  String directionsToRoad(int metres);
+
+  /// No description provided for @directionsFromRoad.
+  ///
+  /// In en, this message translates to:
+  /// **'About {metres} m from the road to the center.'**
+  String directionsFromRoad(int metres);
+
+  /// No description provided for @directionsAlong.
+  ///
+  /// In en, this message translates to:
+  /// **'Along {roads}'**
+  String directionsAlong(String roads);
+
+  /// No description provided for @directionsFromGps.
+  ///
+  /// In en, this message translates to:
+  /// **'From where you are now (your phone\'s location).'**
+  String get directionsFromGps;
+
+  /// No description provided for @directionsFromBarangay.
+  ///
+  /// In en, this message translates to:
+  /// **'From the middle of {barangay}. Turn on location for a route from where you are.'**
+  String directionsFromBarangay(String barangay);
+
+  /// No description provided for @directionsOsmNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Route from OpenStreetMap; follow the officials\' instructions.'**
+  String get directionsOsmNote;
+
+  /// No description provided for @directionsWrongPin.
+  ///
+  /// In en, this message translates to:
+  /// **'This center\'s map location looks wrong; ask the barangay.'**
+  String get directionsWrongPin;
+
+  /// No description provided for @directionsNoLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'This center has no map location yet, so there is no route. Ask the barangay where it is.'**
+  String get directionsNoLocation;
+
+  /// No description provided for @directionsNoRoadData.
+  ///
+  /// In en, this message translates to:
+  /// **'The road map is not on this phone yet. Connect to the internet once to download it; after that, directions work offline.'**
+  String get directionsNoRoadData;
+
+  /// No description provided for @directionsStartFar.
+  ///
+  /// In en, this message translates to:
+  /// **'You are about {km} km from Ligao\'s roads, so no walking route is shown.'**
+  String directionsStartFar(String km);
+
+  /// No description provided for @directionsNoStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location to see the walking route from where you are.'**
+  String get directionsNoStart;
+
+  /// No description provided for @directionsNoConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'No mapped road joins these two places.'**
+  String get directionsNoConnection;
+
+  /// No description provided for @walkDistanceSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} walk · {minutes} min'**
+  String walkDistanceSummary(String distance, int minutes);
+
+  /// No description provided for @mayonAlertLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mayon Alert Level {level}'**
+  String mayonAlertLevel(int level);
+
+  /// No description provided for @offlineMapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline map and directions'**
+  String get offlineMapTitle;
+
+  /// No description provided for @offlineMapBasemapReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Map of Ligao saved (version {version})'**
+  String offlineMapBasemapReady(String version);
+
+  /// No description provided for @offlineMapRoadsReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Roads for walking directions: {km} km'**
+  String offlineMapRoadsReady(String km);
+
+  /// No description provided for @offlineMapNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on this phone yet. It downloads by itself when you are online.'**
+  String get offlineMapNotYet;
+
+  /// No description provided for @offlineMapUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for map updates'**
+  String get offlineMapUpdate;
 }
 
 class _AppLocalizationsDelegate

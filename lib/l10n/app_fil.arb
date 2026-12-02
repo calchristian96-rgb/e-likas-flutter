@@ -1525,5 +1525,27 @@
   "sentAddedFromPhone": "Idinagdag mula sa teleponong ito",
   "sentEditPerson": "I-edit ang tao",
   "sentSaved": "Na-save sa server.",
-  "sentAgeSetByBirthdate": "Itinakda ng petsa ng kapanganakan na nasa record"
+  "sentAgeSetByBirthdate": "Itinakda ng petsa ng kapanganakan na nasa record",
+
+  "directionsTitle": "Direksyon sa paglakad",
+  "directionsWalkTime": "mga {minutes} minutong lakad",
+  "directionsToRoad": "Mga {metres} m papunta sa kalsada mula sa pinanggalingan mo.",
+  "directionsFromRoad": "Mga {metres} m mula sa kalsada papunta sa center.",
+  "directionsAlong": "Dadaan sa {roads}",
+  "directionsFromGps": "Mula sa kinaroroonan mo ngayon (lokasyon ng phone mo).",
+  "directionsFromBarangay": "Mula sa gitna ng {barangay}. I-on ang location para sa ruta mula sa kinaroroonan mo.",
+  "directionsOsmNote": "Ruta mula sa OpenStreetMap; sundin ang utos ng mga opisyal.",
+  "directionsWrongPin": "Mukhang mali ang lokasyon ng center na ito sa mapa; magtanong sa barangay.",
+  "directionsNoLocation": "Wala pang lokasyon sa mapa ang center na ito kaya walang ruta. Magtanong sa barangay kung nasaan ito.",
+  "directionsNoRoadData": "Wala pa sa phone na ito ang mapa ng mga kalsada. Kumonekta sa internet kahit isang beses para ma-download; pagkatapos, gagana ang direksyon kahit offline.",
+  "directionsStartFar": "Mga {km} km ang layo mo sa mga kalsada ng Ligao kaya walang ipinapakitang ruta.",
+  "directionsNoStart": "I-on ang location para makita ang ruta mula sa kinaroroonan mo.",
+  "directionsNoConnection": "Walang kalsada sa mapa na nagdudugtong sa dalawang lugar na ito.",
+  "walkDistanceSummary": "{distance} lakad · {minutes} min",
+  "mayonAlertLevel": "Mayon Alert Level {level}",
+  "offlineMapTitle": "Offline na mapa at direksyon",
+  "offlineMapBasemapReady": "Naka-save ang mapa ng Ligao (bersyon {version})",
+  "offlineMapRoadsReady": "Mga kalsada para sa direksyon: {km} km",
+  "offlineMapNotYet": "Wala pa sa phone na ito. Kusa itong mada-download kapag online ka.",
+  "offlineMapUpdate": "Tingnan kung may bagong mapa"
 }

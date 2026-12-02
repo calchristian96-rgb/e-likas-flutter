@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../app/theme/sheet_tokens.dart';
 import '../../../../l10n/app_localizations.dart';
+import 'sheet_base_map.dart' show offlineMapAttribution;
 
 /// The two mutually-exclusive base maps — never hazard/overlay layers,
 /// which stay independent of this (markers, hazard polygons, current
@@ -64,32 +66,84 @@ class MapOverlayAttribution {
 /// Attribution for whichever [baseLayer] is currently active — never
 /// mislabels Esri imagery as OpenStreetMap or vice versa. Overlay
 /// attributions are optional; the staff picker passes none.
+///
+/// The street map, the offline basemap and the road network all come
+/// from OpenStreetMap (and the basemap from Natural Earth and
+/// Protomaps), so the street map always says "© OpenStreetMap
+/// contributors, Natural Earth; Protomaps"; satellite says so too when
+/// a walking route is drawn on it ([withRoadData]).
 class MapAttribution extends StatelessWidget {
   const MapAttribution({
     super.key,
     required this.baseLayer,
     this.overlayAttributions = const [],
+    this.withRoadData = false,
   });
 
   final MapBaseLayer baseLayer;
   final List<MapOverlayAttribution> overlayAttributions;
+  final bool withRoadData;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return RichAttributionWidget(
-      alignment: AttributionAlignment.bottomLeft,
-      attributions: [
-        if (baseLayer == MapBaseLayer.street)
-          TextSourceAttribution(l10n.mapAttributionOpenStreetMap)
-        else
-          TextSourceAttribution(l10n.mapAttributionEsri),
-        for (final overlay in overlayAttributions)
-          TextSourceAttribution(
-            overlay.text,
-            onTap: () => _openUrl(overlay.url),
+    final others = [
+      if (baseLayer == MapBaseLayer.satellite)
+        TextSourceAttribution(l10n.mapAttributionEsri),
+      for (final overlay in overlayAttributions)
+        TextSourceAttribution(overlay.text, onTap: () => _openUrl(overlay.url)),
+    ];
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        if (baseLayer == MapBaseLayer.street || withRoadData)
+          const MapCreditLine(),
+        if (others.isNotEmpty)
+          RichAttributionWidget(
+            alignment: AttributionAlignment.bottomLeft,
+            attributions: others,
           ),
       ],
+    );
+  }
+}
+
+/// "© OpenStreetMap contributors, Natural Earth; Protomaps", always on
+/// the map (not folded behind a button), small, centred along the
+/// bottom between the corner controls.
+class MapCreditLine extends StatelessWidget {
+  const MapCreditLine({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final night = Theme.of(context).brightness == Brightness.dark;
+    return Align(
+      alignment: Alignment.bottomCenter,
+      child: Padding(
+        // Clear of the 48 px controls in both bottom corners.
+        padding: const EdgeInsets.fromLTRB(72, 0, 72, 4),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: (night ? Sheet.nightGround : Sheet.paper).withValues(
+              alpha: 0.85,
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+            child: Text(
+              offlineMapAttribution,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              style: TextStyle(
+                fontFamily: Sheet.bodyFont,
+                fontSize: 10,
+                height: 1.25,
+                color: night ? Sheet.nightText2 : Sheet.ink2,
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

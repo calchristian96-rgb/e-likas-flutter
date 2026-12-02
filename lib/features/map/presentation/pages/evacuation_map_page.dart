@@ -5,7 +5,6 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart' hide DistanceCalculator;
-import '../../../evacuation_centers/presentation/widgets/center_directions.dart';
 
 import '../../../../app/theme/app_theme.dart';
 import '../../../../core/constants/ligao_city_location.dart';
@@ -34,6 +33,7 @@ import '../providers/map_provider.dart';
 import '../widgets/hazard_overlay_layer.dart';
 import '../widgets/hazard_polygon_layer.dart';
 import '../widgets/map_base_layer.dart';
+import '../widgets/sheet_base_map.dart';
 
 /// Used only as a fallback map center when there's no data at all yet
 /// (first launch, fully offline, empty cache). Once real center data
@@ -407,8 +407,10 @@ class _MapViewState extends ConsumerState<_MapView> {
             // this never touches map center/zoom/selection/filter state,
             // since it's just which `TileLayer` renders underneath them.
             // Shared with the staff center location picker (Part 2) —
-            // see `map_base_layer.dart`.
-            mapBaseTileLayer(_baseLayer),
+            // see `map_base_layer.dart`. With no internet it is the
+            // Ligao basemap file, or the road network and barangay
+            // outlines before that is downloaded (`sheet_base_map.dart`).
+            SheetBaseMap(baseLayer: _baseLayer),
             // MGB susceptibility WMS overlays: above the base map, below
             // the hazard polygons and markers; no tap handling.
             for (final overlay in hazardOverlays)
@@ -1125,10 +1127,15 @@ class _CenterSheetContent extends ConsumerWidget {
     );
   }
 
+  /// Closes this sheet first, like Center Details below.
   static Future<void> _handleGetDirections(
     BuildContext context,
     EvacuationCenter center,
-  ) => openCenterDirections(context, center);
+  ) {
+    final router = GoRouter.of(context);
+    Navigator.of(context).pop();
+    return router.push('/centers/${center.id}/directions');
+  }
 }
 
 /// A compact photo thumbnail for the selected-center bottom sheet —
